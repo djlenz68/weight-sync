@@ -16,7 +16,7 @@
 // Runs only in the browser. Nothing is stored or sent anywhere.
 const q = new URLSearchParams(location.search), msg = document.getElementById("msg"), b = document.getElementById("copy");
 if (q.has("code")) {
-  msg.textContent = "Approved. Copy this page's address and paste it into the setup window within 30 seconds.";
+  msg.textContent = "Approved. Click Copy address right away. The setup window picks it up by itself.";
   b.hidden = false;
   b.addEventListener("click", async () => { await navigator.clipboard.writeText(location.href); b.textContent = "Copied"; });
 } else if (q.has("error")) {
