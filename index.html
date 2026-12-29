@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Weight Sync</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:34rem;margin:4rem auto;padding:0 1rem}button{font:inherit;padding:.6rem 1.2rem}</style>
+</head>
+<body>
+<h1>Weight Sync</h1>
+<p id="msg">Personal weight sync. Nothing to do here.</p>
+<button id="copy" hidden>Copy address</button>
+<script>
+// Runs only in the browser. Nothing is stored or sent anywhere.
+const q = new URLSearchParams(location.search), msg = document.getElementById("msg"), b = document.getElementById("copy");
+if (q.has("code")) {
+  msg.textContent = "Approved. Copy this page's address and paste it into the setup window within 30 seconds.";
+  b.hidden = false;
+  b.addEventListener("click", async () => { await navigator.clipboard.writeText(location.href); b.textContent = "Copied"; });
+} else if (q.has("error")) {
+  msg.textContent = "Access was not approved. Run setup again.";
+}
+</script>
+</body>
+</html>
